@@ -4,7 +4,7 @@
 // (or --input <file|directory>), scores every rankable pre-token protocol
 // with the model in lib/model.ts, and writes the entry's outputs:
 //
-//   /output/board.json     the ranked board: 201 rows with implied values
+//   /output/board.json     the ranked board: 201 rows with expected values
 //                           and farm plans
 //   /output/data.js        the same board as window.RADAR, for the dashboard
 //   /output/dashboard/     the static page (index.html, app.css, app.js)
@@ -109,7 +109,7 @@ const top = board[0];
 process.stdout.write(
   `token-radar: ${snapshot.protocols.length} protocols in the snapshot, ` +
     `${snapshot.watchlist.length} on the watchlist, ${board.length} rows ranked\n` +
-    `token-radar: base multiple ${radar.base_multiple.toFixed(3)} measured over ${radar.base_measured_over} token-trading protocols; ` +
+    `token-radar: size-curve slope ${radar.model.huber_slope} over ${radar.model.value_peers} value peers, held-out miss x${radar.model.value_heldout_miss_x}; odds AUC ${radar.model.odds_auc} Brier ${radar.model.odds_brier} over ${radar.model.odds_peers} peers; lanes ${radar.lanes.ranked}+${radar.lanes.token_recorded}+${radar.lanes.set_aside}=${radar.lanes.total}; verdicts FARM ${radar.model.verdict_counts.FARM} MARGINAL ${radar.model.verdict_counts.MARGINAL} WAIT ${radar.model.verdict_counts.WAIT}; ` +
     `top row ${top?.name ?? '?'} at $${(top?.implied_value_usd ?? 0).toLocaleString('en-US')}\n` +
     `token-radar: wrote ${join(outDir, 'board.json')}, ${join(outDir, 'data.js')}, ` +
     `${join(outDir, 'dashboard')} (${dashboardFiles.length} files), ` +
